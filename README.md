@@ -93,6 +93,8 @@ docker compose --env-file .env.production -f docker-compose.production.yml up -d
 
 The generated Payload migration is executed automatically the first time Payload initializes in production. The reverse proxy should forward the public hostname to the configured loopback port and set the usual `Host`, `X-Forwarded-For`, `X-Forwarded-Proto`, and WebSocket upgrade headers.
 
+For an unprivileged PM2 deployment, create `.env.production`, run `npm ci && npm run build`, then start `ecosystem.config.cjs`. It binds only to `127.0.0.1:3017`; nginx remains responsible for public HTTP and HTTPS.
+
 ## Content source
 
 The supplied [Content.md](./Content.md) informed the information architecture, narrative, service model, staatsBox structure, mission, values, and project proof. Placeholder events, people, images, and insights are deliberately easy to replace through Payload.
