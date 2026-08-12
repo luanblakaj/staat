@@ -1,0 +1,7 @@
+.git
+.next
+node_modules
+media
+.env*
+*.log
+Thumbs.db

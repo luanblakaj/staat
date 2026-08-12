@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">staatslabor — Verwaltung in Bewegung</title>
+  <description id="description">Eine grafische Vorschau in Rot, Schwarz und Weiss mit dem Satz Der Staat ist kein Zustand.</description>
+  <rect width="1200" height="630" fill="#f7f6f3"/>
+  <rect width="760" height="630" fill="#a50010"/>
+  <g stroke="#ffffff" stroke-opacity=".22" fill="none">
+    <path d="M0 105h760M0 210h760M0 315h760M0 420h760M0 525h760"/>
+    <path d="M127 0v630M254 0v630M381 0v630M508 0v630M635 0v630"/>
+  </g>
+  <path d="M52 44h84v84H52zM101 61v18h19v16H84V61h17z" fill="#ffffff" fill-rule="evenodd"/>
+  <text x="52" y="254" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="93" font-weight="800" letter-spacing="-6">
+    <tspan x="52">Der Staat</tspan>
+    <tspan x="52" dy="92">ist kein</tspan>
+    <tspan x="52" dy="92">Zustand.</tspan>
+  </text>
+  <text x="52" y="574" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="2.4">KOLLABORATIV · MUTIG · OFFEN</text>
+  <g fill="#201c1b">
+    <text x="810" y="112" font-family="Arial, Helvetica, sans-serif" font-size="50" font-weight="700" letter-spacing="-2">staatslabor</text>
+    <text x="810" y="176" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="1.8">PUBLIC SECTOR INNOVATION</text>
+    <text x="810" y="229" font-family="Arial, Helvetica, sans-serif" font-size="20">
+      <tspan x="810">Für eine Verwaltung,</tspan>
+      <tspan x="810" dy="29">die der Gesellschaft</tspan>
+      <tspan x="810" dy="29">von morgen dient.</tspan>
+    </text>
+  </g>
+  <path d="M810 430h300M1110 430l-42-42M1110 430l-42 42" fill="none" stroke="#a50010" stroke-width="4"/>
+  <text x="810" y="566" fill="#a50010" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">staatslabor.ch</text>
+</svg>
