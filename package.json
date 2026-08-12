@@ -18,7 +18,7 @@
     "@fontsource-variable/anybody": "latest",
     "@fontsource-variable/dosis": "latest",
     "@fontsource-variable/source-sans-3": "latest",
-    "@payloadcms/db-postgres": "3.88.0",
+    "@payloadcms/db-sqlite": "^3.88.0",
     "@payloadcms/live-preview-react": "^3.88.0",
     "@payloadcms/next": "3.88.0",
     "@payloadcms/richtext-lexical": "3.88.0",

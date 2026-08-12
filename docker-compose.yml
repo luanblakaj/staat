@@ -1,37 +1,19 @@
 services:
-  postgres:
-    image: postgres:17-alpine
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: staatslabor
-      POSTGRES_USER: staatslabor
-      POSTGRES_PASSWORD: staatslabor
-    volumes:
-      - staatslabor_db:/var/lib/postgresql/data
-    ports:
-      - "5433:5432"
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U staatslabor -d staatslabor"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-
   web:
     build: .
     restart: unless-stopped
-    depends_on:
-      postgres:
-        condition: service_healthy
     environment:
-      DATABASE_URL: postgres://staatslabor:staatslabor@postgres:5432/staatslabor
+      DATABASE_URL: file:/app/data/staatslabor.db
       PAYLOAD_SECRET: ${PAYLOAD_SECRET:-local-development-secret-change-before-production}
       NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL:-http://localhost:3000}
       CRON_SECRET: ${CRON_SECRET:-local-cron-secret-change-before-production}
+      PAYLOAD_RUN_MIGRATIONS: "true"
     ports:
       - "3000:3000"
     volumes:
+      - staatslabor_data:/app/data
       - staatslabor_media:/app/media
 
 volumes:
-  staatslabor_db:
+  staatslabor_data:
   staatslabor_media:

@@ -33,7 +33,7 @@ German, English, and French routes live at `/de`, `/en`, and `/fr`.
 
 - Next.js 16 / React 19
 - Payload CMS 3
-- PostgreSQL 17
+- SQLite/libSQL with WAL mode
 - Docker Compose for self-hosting
 - Local variable fonts via Fontsource (no third-party font requests)
 
@@ -50,7 +50,7 @@ npm run dev
 
 Without a database connection, the public frontend uses curated placeholder content. This makes visual development possible immediately.
 
-To run the complete website, CMS, and PostgreSQL stack:
+To run the complete website and CMS stack:
 
 ```bash
 docker compose up --build
@@ -83,7 +83,7 @@ npm run generate:importmap
 
 ## Production deployment
 
-The production stack is isolated in `docker-compose.production.yml`: PostgreSQL is only reachable on its internal Docker network, while the Next.js service binds to `127.0.0.1:${STAATSLABOR_PORT}` for a host-level reverse proxy. Uploaded media and database data use separate persistent volumes.
+The production stack is isolated in `docker-compose.production.yml`: the Next.js service binds to `127.0.0.1:${STAATSLABOR_PORT}` for a host-level reverse proxy. Uploaded media and the WAL-enabled SQLite database use separate persistent volumes. The same application can run directly under a process manager such as PM2 without Docker.
 
 ```bash
 cp .env.production.example .env.production

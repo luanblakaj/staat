@@ -1,4 +1,4 @@
-import { postgresAdapter } from '@payloadcms/db-postgres'
+import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { de } from '@payloadcms/translations/languages/de'
 import path from 'node:path'
@@ -61,12 +61,12 @@ export default buildConfig({
   ],
   cors: [serverURL],
   csrf: [serverURL],
-  db: postgresAdapter({
+  db: sqliteAdapter({
     prodMigrations: process.env.PAYLOAD_RUN_MIGRATIONS === 'true' ? migrations : undefined,
-    pool: {
-      connectionString:
-        process.env.DATABASE_URL ?? 'postgres://staatslabor:staatslabor@localhost:5432/staatslabor',
+    client: {
+      url: process.env.DATABASE_URL ?? 'file:./data/staatslabor.db',
     },
+    wal: true,
   }),
   editor: lexicalEditor(),
   experimental: {
