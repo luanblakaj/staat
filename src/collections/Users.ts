@@ -30,7 +30,7 @@ export const Users: CollectionConfig = {
       label: 'Berechtigung',
       type: 'select',
       required: true,
-      defaultValue: 'editor',
+      defaultValue: ({ req }) => (req.user ? 'editor' : 'admin'),
       saveToJWT: true,
       access: {
         create: adminsField,
