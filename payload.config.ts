@@ -3,7 +3,6 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { de } from '@payloadcms/translations/languages/de'
 import path from 'node:path'
 import { buildConfig } from 'payload'
-import sharp from 'sharp'
 import { fileURLToPath } from 'node:url'
 
 import { Events } from './src/collections/Events'
@@ -90,7 +89,6 @@ export default buildConfig({
   },
   secret: process.env.PAYLOAD_SECRET ?? 'local-development-secret-change-me',
   serverURL,
-  sharp,
   typescript: {
     outputFile: path.resolve(dirname, 'src/payload-types.ts'),
   },

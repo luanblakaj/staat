@@ -8,11 +8,6 @@ export const Media: CollectionConfig = {
   upload: {
     staticDir: 'media',
     mimeTypes: ['image/*', 'application/pdf'],
-    imageSizes: [
-      { name: 'thumb', width: 480, height: 320, position: 'centre' },
-      { name: 'card', width: 960, height: 640, position: 'centre' },
-      { name: 'wide', width: 1800, height: 1000, position: 'centre' },
-    ],
   },
   admin: {
     group: 'Medien',
